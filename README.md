@@ -1,7 +1,9 @@
 # Cloud Computing - Task 4: CI/CD with Git and Jenkins
 
-A small Python calculator with unit tests, a Git repository, and a Jenkins
-pipeline that clones the code, builds it and runs the tests.
+A small Python calculator with unit tests, published in a Git repository, and a
+Jenkins pipeline that clones the code, builds it and runs the tests.
+
+Repository: https://github.com/yamenx/cloud-computing-task4
 
 ## Language and framework: Python 3 + pytest
 
@@ -20,13 +22,10 @@ Why this choice:
 ## Project structure
 
 ```
-Jenkinsfile              the pipeline: clone -> build -> run unit tests
-requirements.txt         test dependency (pytest)
-src/calculator.py        the program (add, subtract, multiply, divide)
-tests/test_calculator.py 9 unit tests
-repo-link.txt            the Git repository URL (filled in after the push)
-screenshots/             screenshots of the real pipeline run (see the note inside)
-RUN_GUIDE.md             step-by-step guide to run it on Jenkins
+Jenkinsfile               the pipeline: clone -> build -> run unit tests
+requirements.txt          test dependency (pytest)
+src/calculator.py         the program (add, subtract, multiply, divide)
+tests/test_calculator.py  9 unit tests
 ```
 
 ## The program
@@ -56,10 +55,10 @@ Expected result: `9 passed`.
 
 ## Point Jenkins at the repository
 
-1. Push this project to a GitHub repository (public, so it is accessible).
+1. The code is already pushed to the public repository above.
 2. In Jenkins: **New Item** -> name it -> **Pipeline** -> OK.
 3. Under **Pipeline**: Definition = **Pipeline script from SCM**,
-   SCM = **Git**, Repository URL = your repo URL, Branch = `*/main`,
+   SCM = **Git**, Repository URL = the repository URL above, Branch = `*/main`,
    Script Path = `Jenkinsfile`.
 4. **Save**, then **Build Now**.
 
